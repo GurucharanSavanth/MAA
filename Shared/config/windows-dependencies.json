@@ -1,0 +1,22 @@
+[
+  {
+    "name": "python.zip",
+    "url": "https://www.python.org/ftp/python/3.13.11/python-3.13.11-embed-amd64.zip",
+    "sha256": "1ec066fb61ba5e8c73e29e048cd07c26850f74585e3a116005135b31b8004890"
+  },
+  {
+    "name": "pyreadstat-1.3.8-cp313-cp313-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/a0/18/75b26445df34662b592097ceae214f4a2847e50b164a1633dac50d9fc75f/pyreadstat-1.3.8-cp313-cp313-win_amd64.whl",
+    "sha256": "ac0f85a4fc338345e939b116e30804b072bb0da46612d62766ac58b95a759d81"
+  },
+  {
+    "name": "narwhals-2.30.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/44/ba/8a0631253bf37ddfa3b5723bc1d8f955e77b31ed62ed92698137cc0325ac/narwhals-2.30.0-py3-none-any.whl",
+    "sha256": "b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba"
+  },
+  {
+    "name": "numpy-2.2.6-cp313-cp313-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/cb/3b/d58c12eafcb298d4e6d0d40216866ab15f59e55d148a5658bb3132311fcf/numpy-2.2.6-cp313-cp313-win_amd64.whl",
+    "sha256": "b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c"
+  }
+]

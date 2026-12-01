@@ -1,0 +1,3416 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Portable AI - Fast Chat</title>
+    <!-- Vendor assets (downloaded offline by platform installer) -->
+    <link rel="stylesheet" href="./vendor/fa-all.min.css" />
+    <link rel="stylesheet" href="./vendor/highlight-github-dark.min.css" />
+    <script src="./vendor/marked.min.js"></script>
+    <script src="./vendor/highlight.min.js"></script>
+    <style>
+      /* ── Local fonts (installed by platform installer) ─────── */
+      @font-face {
+        font-family: 'Inter';
+        src: url('./vendor/Inter-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Inter';
+        src: url('./vendor/Inter-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Inter';
+        src: url('./vendor/Inter-SemiBold.woff2') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Inter';
+        src: url('./vendor/Inter-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('./vendor/JetBrainsMono-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('./vendor/JetBrainsMono-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* Override Font Awesome font paths to use local vendor files */
+      @font-face {
+        font-family: 'Font Awesome 6 Free';
+        font-style: normal;
+        font-weight: 900;
+        font-display: block;
+        src: url('./vendor/fa-solid-900.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Font Awesome 6 Free';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url('./vendor/fa-regular-400.woff2') format('woff2');
+      }
+      /* Tailwind responsive utilities (minimal subset used by this file) */
+      .hidden {
+        display: none !important;
+      }
+      @media (min-width: 640px) {
+        .sm\:inline {
+          display: inline !important;
+        }
+      }
+      @media (min-width: 768px) {
+        .md\:flex {
+          display: flex !important;
+        }
+        .md\:hidden {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <style>
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           DESIGN TOKENS ÔÇö Gemini/ChatGPT hybrid palette
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      :root {
+        --font: 'Inter', sans-serif;
+        --sb-w: 260px;
+        --spd: 0.2s;
+        --radius: 12px;
+        --radius-lg: 18px;
+        --radius-pill: 999px;
+      }
+
+      [data-theme='dark'] {
+        /* Backgrounds ÔÇö ChatGPT layering */
+        --bg: #212121;
+        --bg2: #171717;
+        --bg3: #2a2a2a;
+        --bg-u: #2f2f2f;
+        --bg-inp: #2f2f2f;
+
+        /* Hovers */
+        --bgh: rgba(255, 255, 255, 0.07);
+        --bga: rgba(255, 255, 255, 0.1);
+
+        /* Text */
+        --t1: #ececec;
+        --t2: #a0a0a0;
+        --t3: #6b6b6b;
+
+        /* Borders */
+        --bd: #3a3a3a;
+        --bd2: #555555;
+
+        /* Code & misc */
+        --code: #1a1a1a;
+        --scr: #555;
+        --shd: rgba(0, 0, 0, 0.5);
+        --ov: rgba(0, 0, 0, 0.6);
+        --tst: #3a3a3a;
+
+        /* Brand gradient ÔÇö Gemini palette */
+        --grad1: #4285f4;
+        --grad2: #9b72cb;
+        --grad3: #d96570;
+
+        /* Status */
+        --green: #6dd58c;
+        --red: #f28b82;
+        --orange: #fdb039;
+      }
+
+      [data-theme='light'] {
+        --bg: #ffffff;
+        --bg2: #f4f4f4;
+        --bg3: #ebebeb;
+        --bg-u: #f0f0f0;
+        --bg-inp: #f4f4f4;
+
+        --bgh: rgba(0, 0, 0, 0.05);
+        --bga: rgba(0, 0, 0, 0.08);
+
+        --t1: #1a1a1a;
+        --t2: #5f5f5f;
+        --t3: #9a9a9a;
+
+        --bd: #e0e0e0;
+        --bd2: #c0c0c0;
+
+        --code: #f5f5f5;
+        --scr: #c0c0c0;
+        --shd: rgba(0, 0, 0, 0.08);
+        --ov: rgba(0, 0, 0, 0.3);
+        --tst: #2a2a2a;
+
+        --grad1: #4285f4;
+        --grad2: #9b72cb;
+        --grad3: #d96570;
+
+        --green: #1e8e3e;
+        --red: #d93025;
+        --orange: #f29900;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           RESET + BASE
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--t1);
+        font-size: 15px;
+        line-height: 1.6;
+        transition:
+          background var(--spd),
+          color var(--spd);
+        -webkit-font-smoothing: antialiased;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scr);
+        border-radius: 4px;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           LAYOUT SHELL
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #app {
+        display: flex;
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           SIDEBAR ÔÇö ChatGPT flavour
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #sidebar {
+        width: var(--sb-w);
+        min-width: var(--sb-w);
+        background: var(--bg2);
+        border-right: 1px solid var(--bd);
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform var(--spd) ease,
+          min-width var(--spd) ease,
+          width var(--spd) ease;
+        z-index: 50;
+        overflow: hidden;
+      }
+      #sidebar.off {
+        transform: translateX(-100%);
+        min-width: 0;
+        width: 0;
+        pointer-events: none;
+      }
+
+      /* Sidebar header */
+      .sb-hd {
+        padding: 16px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0 6px 8px;
+      }
+      .sb-brand-icon {
+        width: 28px;
+        height: 28px;
+        background: linear-gradient(
+          135deg,
+          var(--grad1),
+          var(--grad2),
+          var(--grad3)
+        );
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .sb-brand-icon svg {
+        width: 14px;
+        height: 14px;
+      }
+      .sb-brand-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--t1);
+        letter-spacing: -0.3px;
+      }
+
+      /* New chat button */
+      .nc-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--bd);
+        background: transparent;
+        color: var(--t2);
+        font-family: var(--font);
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background var(--spd),
+          border-color var(--spd),
+          color var(--spd);
+      }
+      .nc-btn:hover {
+        background: var(--bgh);
+        border-color: var(--bd2);
+        color: var(--t1);
+      }
+      .nc-btn i {
+        font-size: 13px;
+      }
+
+      /* Conversation list */
+      .sb-section-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--t3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 10px 14px 4px;
+      }
+      .sb-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 4px 8px;
+      }
+      .cv {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.13s;
+        margin-bottom: 1px;
+        position: relative;
+      }
+      .cv:hover {
+        background: var(--bgh);
+      }
+      .cv.act {
+        background: var(--bga);
+      }
+      .cv .ci {
+        font-size: 13px;
+        color: var(--t3);
+        flex-shrink: 0;
+      }
+      .cv .ct {
+        flex: 1;
+        font-size: 13px;
+        color: var(--t2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cv.act .ct {
+        color: var(--t1);
+      }
+      .cv .cd {
+        opacity: 0;
+        background: none;
+        border: none;
+        color: var(--t3);
+        cursor: pointer;
+        padding: 4px 5px;
+        border-radius: 6px;
+        transition:
+          opacity 0.15s,
+          color 0.15s;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .cv:hover .cd {
+        opacity: 1;
+      }
+      .cv .cd:hover {
+        color: var(--red);
+      }
+
+      /* Sidebar footer */
+      .sb-ft {
+        padding: 10px 12px;
+        border-top: 1px solid var(--bd);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .sf-btn {
+        background: none;
+        border: none;
+        color: var(--t3);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sf-btn:hover {
+        background: var(--bgh);
+        color: var(--t1);
+      }
+      .sf-sp {
+        flex: 1;
+      }
+
+      /* Overlay */
+      #overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--ov);
+        z-index: 45;
+      }
+      #overlay.on {
+        display: block;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           MAIN PANEL
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        position: relative;
+        background: var(--bg);
+      }
+
+      /* ÔöÇÔöÇ Topbar ÔöÇÔöÇ */
+      #topbar {
+        display: flex;
+        align-items: center;
+        padding: 10px 16px;
+        gap: 10px;
+        flex-shrink: 0;
+        z-index: 10;
+        min-height: 56px;
+      }
+      .tb-btn {
+        background: none;
+        border: none;
+        color: var(--t3);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tb-btn:hover {
+        background: var(--bgh);
+        color: var(--t1);
+      }
+      .tb-title {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--t2);
+        user-select: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 300px;
+      }
+      .tb-sp {
+        flex: 1;
+      }
+
+      /* System Prompt button in topbar */
+      #sys-prompt-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1px solid var(--bd);
+        border-radius: var(--radius-pill);
+        padding: 6px 14px;
+        font-size: 12.5px;
+        color: var(--t2);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      #sys-prompt-btn:hover {
+        background: var(--bgh);
+        border-color: var(--bd2);
+        color: var(--t1);
+      }
+      #sys-prompt-btn.has-global {
+        color: var(--grad1);
+        border-color: rgba(66, 133, 244, 0.35);
+      }
+
+      /* HW Stats bar */
+      .hw-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--bg3);
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--bd);
+      }
+      .hw-stat {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        color: var(--t3);
+        font-weight: 500;
+      }
+      .hw-mini-track {
+        width: 28px;
+        height: 3px;
+        background: var(--bd);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .hw-mini-bar {
+        height: 100%;
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.6s ease;
+      }
+      .hw-mini-bar.cpu {
+        background: var(--grad1);
+      }
+      .hw-mini-bar.ram {
+        background: var(--grad2);
+      }
+      .hw-pct {
+        min-width: 28px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .hw-pct.warn {
+        color: var(--orange);
+      }
+      .hw-pct.danger {
+        color: var(--red);
+      }
+
+    /* System Prompt Panel */
+    #sys-panel {
+      display: none;
+      background: var(--bg2);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--bd);
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideDown 0.2s ease;
+    }
+
+    #sys-panel.open {
+      display: flex;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sys-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sys-row label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--t2);
+      letter-spacing: 0.01em;
+    }
+
+    #sys-ta {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      color: var(--t1);
+      font-size: 13.5px;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      resize: none;
+      height: 64px;
+      font-family: var(--font);
+      outline: none;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+    }
+
+    #sys-ta:focus {
+      border-color: var(--bd2);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.12);
+    }
+
+    .sys-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sys-divider {
+      border: 0;
+      border-top: 1px solid var(--bd);
+      margin: 2px 0;
+      opacity: 0.9;
+    }
+
+    .sys-subrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sys-select {
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      color: var(--t1);
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      padding: 7px 10px;
+      min-width: 180px;
+      font-family: var(--font);
+      outline: none;
+    }
+
+    .sys-select:focus {
+      border-color: var(--bd2);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.12);
+    }
+
+    .sys-hint {
+      font-size: 11px;
+      color: var(--t3);
+    }
+
+    .sys-btn {
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: none;
+      font-family: var(--font);
+    }
+
+    .sys-btn.primary {
+      background: rgba(66, 133, 244, 0.15);
+      color: #4285f4;
+    }
+
+    .sys-btn.primary:hover {
+      background: rgba(66, 133, 244, 0.25);
+    }
+
+    .sys-btn.secondary {
+      background: transparent;
+      border: 1px solid var(--bd);
+      color: var(--t2);
+    }
+
+    .sys-btn.secondary:hover {
+      background: var(--bgh);
+      color: var(--t1);
+    }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           CHAT AREA
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #chat {
+        flex: 1;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           WELCOME SCREEN ÔÇö Gemini style
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #welcome {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px 20px;
+        gap: 0;
+        animation: welcomeFade 0.55s ease;
+      }
+      @keyframes welcomeFade {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Gemini-style animated logo mark */
+      .wl-wrap {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 18px;
+        position: relative;
+      }
+      .wl-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        background:
+          linear-gradient(var(--bg), var(--bg)) padding-box,
+          linear-gradient(135deg, var(--grad1), var(--grad2), var(--grad3))
+            border-box;
+        animation: ringPulse 3s ease-in-out infinite;
+      }
+      .wl-inner {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--grad1),
+          var(--grad2),
+          var(--grad3)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: innerPulse 3s ease-in-out infinite;
+      }
+      .wl-inner svg {
+        width: 20px;
+        height: 20px;
+      }
+      @keyframes ringPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.12);
+          opacity: 1;
+        }
+      }
+      @keyframes innerPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      /* Gradient "Hello" title */
+      .wt {
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+        background: linear-gradient(
+          90deg,
+          var(--grad1) 0%,
+          var(--grad2) 40%,
+          var(--grad3) 70%,
+          var(--t1) 90%
+        );
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 5s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .ws {
+        font-size: 16px;
+        color: var(--t2);
+        margin-bottom: 36px;
+        font-weight: 400;
+      }
+
+      /* Suggestion chips ÔÇö Gemini style */
+      .sg {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        max-width: 600px;
+        width: 100%;
+      }
+      .sc {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--bd);
+        background: var(--bg2);
+        cursor: pointer;
+        transition:
+          background 0.17s,
+          border-color 0.17s,
+          transform 0.12s,
+          box-shadow 0.17s;
+      }
+      .sc:hover {
+        background: var(--bgh);
+        border-color: var(--bd2);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px var(--shd);
+      }
+      .sc .si {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      .sc .st {
+        font-size: 13px;
+        color: var(--t2);
+        line-height: 1.45;
+      }
+      .ib {
+        background: rgba(66, 133, 244, 0.12);
+        color: #4285f4;
+      }
+      .ip {
+        background: rgba(155, 114, 203, 0.12);
+        color: #9b72cb;
+      }
+      .it {
+        background: rgba(52, 168, 124, 0.12);
+        color: #34a87c;
+      }
+      .io {
+        background: rgba(234, 134, 59, 0.12);
+        color: #ea863b;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           MESSAGES
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #msgs {
+        max-width: 780px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 24px 24px 16px;
+        display: none;
+        flex-direction: column;
+      }
+      #msgs.on {
+        display: flex;
+      }
+
+      /* Message row */
+      .mr {
+        display: flex;
+        gap: 14px;
+        padding: 16px 0 6px;
+        animation: msgIn 0.25s ease;
+      }
+      @keyframes msgIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mr.usr {
+        justify-content: flex-end;
+      }
+
+      /* Avatar */
+      .ma {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+      }
+      .ma.ai {
+        background: linear-gradient(
+          135deg,
+          var(--grad1),
+          var(--grad2),
+          var(--grad3)
+        );
+      }
+      .ma.ai svg {
+        width: 16px;
+        height: 16px;
+      }
+      .ma.u {
+        background: var(--bg3);
+        border: 1px solid var(--bd);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--t2);
+      }
+
+      .mc {
+        flex: 1;
+        min-width: 0;
+        max-width: 700px;
+      }
+      .usr .mc {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        max-width: 82%;
+      }
+
+      /* User bubble ÔÇö ChatGPT style */
+      .ub {
+        background: var(--bg-u);
+        border-radius: 22px;
+        border-top-right-radius: 5px;
+        padding: 12px 18px;
+        border: 1px solid var(--bd);
+        display: inline-block;
+      }
+
+      /* Text content */
+      .mt {
+        font-size: 15px;
+        line-height: 1.72;
+        word-wrap: break-word;
+        color: var(--t1);
+      }
+
+      .mc > .mt {
+        padding-top: 0.3rem;
+      }
+
+      /* Markdown styles */
+      .mt p {
+        margin-bottom: 12px;
+      }
+      .mt p:last-child {
+        margin-bottom: 0;
+      }
+      .mt h1,
+      .mt h2,
+      .mt h3 {
+        font-weight: 600;
+        margin: 20px 0 10px;
+        color: var(--t1);
+      }
+      .mt h1 {
+        font-size: 1.35em;
+      }
+      .mt h2 {
+        font-size: 1.18em;
+      }
+      .mt h3 {
+        font-size: 1.06em;
+      }
+      .mt strong {
+        font-weight: 600;
+      }
+      .mt a {
+        color: var(--grad1);
+        text-decoration: none;
+      }
+      .mt a:hover {
+        text-decoration: underline;
+      }
+      .mt ul,
+      .mt ol {
+        margin: 12px 0;
+        padding-left: 24px;
+      }
+      .mt li {
+        margin-bottom: 5px;
+      }
+      .mt hr {
+        border: none;
+        border-top: 1px solid var(--bd);
+        margin: 20px 0;
+      }
+      .mt table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 14px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--bd);
+      }
+      .mt th,
+      .mt td {
+        padding: 8px 14px;
+        border: 1px solid var(--bd);
+        text-align: left;
+      }
+      .mt th {
+        background: var(--bg2);
+        font-weight: 600;
+      }
+
+      /* Inline code */
+      .mt code:not(.hljs) {
+        background: var(--bg3);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-family: 'JetBrains Mono', 'SF Mono', monospace;
+        font-size: 0.88em;
+        border: 1px solid var(--bd);
+      }
+
+      /* Code blocks */
+      .cblk {
+        margin: 16px 0;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--bd);
+        background: var(--code);
+      }
+      .cbh {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--bd);
+        font-size: 12px;
+        color: var(--t3);
+      }
+      .cbc-btn {
+        background: none;
+        border: none;
+        color: var(--t3);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-family: var(--font);
+      }
+      .cbc-btn:hover {
+        background: var(--bgh);
+        color: var(--t1);
+      }
+      .cblk pre {
+        padding: 16px;
+        overflow-x: auto;
+        margin: 0;
+        background: transparent !important;
+      }
+      .cblk pre code {
+        font-family: 'JetBrains Mono', 'SF Mono', monospace;
+        font-size: 13px;
+        line-height: 1.65;
+        background: transparent !important;
+        padding: 0;
+      }
+
+      /* Attachment previews in messages */
+      .msg-img {
+        max-width: 280px;
+        border-radius: 12px;
+        display: block;
+        border: 1px solid var(--bd);
+      }
+      .msg-pdf-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg3);
+        padding: 6px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        color: var(--t2);
+        border: 1px solid var(--bd);
+      }
+      .usr-attach {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      /* Message actions (copy/like/dislike) */
+      .mact {
+        display: flex;
+        gap: 1px;
+        margin-top: 8px;
+        opacity: 0;
+        transition: opacity 0.18s;
+      }
+      .mr:hover .mact {
+        opacity: 1;
+      }
+      .mab {
+        background: none;
+        border: none;
+        color: var(--t3);
+        cursor: pointer;
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-size: 13px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .mab:hover {
+        background: var(--bgh);
+        color: var(--t1);
+      }
+      .mab.lk {
+        color: var(--grad1);
+      }
+      .mab.dlk {
+        color: var(--red);
+      }
+
+      .msg-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 20px;
+        margin-top: 8px;
+        color: var(--t3);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .msg-meta.live {
+        color: var(--t2);
+      }
+      .msg-meta .dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.55;
+      }
+
+      /* Typing dots */
+      .think {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--t2);
+        font-size: 14px;
+        line-height: 1;
+        padding: 9px 0;
+      }
+      .typ {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .typ span {
+        width: 7px;
+        height: 7px;
+        background: var(--t3);
+        border-radius: 50%;
+        animation: typBounce 1.4s infinite ease-in-out;
+      }
+      .typ span:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+      .typ span:nth-child(3) {
+        animation-delay: 0.32s;
+      }
+      @keyframes typBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        30% {
+          transform: translateY(-6px);
+          opacity: 1;
+        }
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           INPUT AREA ÔÇö Gemini/ChatGPT style
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #inp-area {
+        padding: 8px 20px 18px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Vision warning */
+      #vision-warn {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        max-width: 740px;
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 10px 16px;
+        background: rgba(253, 176, 57, 0.08);
+        border-radius: 10px;
+        font-size: 13px;
+        color: var(--orange);
+        border: 1px solid rgba(253, 176, 57, 0.2);
+      }
+      #vision-warn.on {
+        display: flex;
+      }
+
+      /* File/image preview bar */
+      .fbar {
+        max-width: 740px;
+        width: 100%;
+        display: none;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .fbar.on {
+        display: flex;
+        padding: 10px 14px 4px;
+      }
+      .img-preview {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--bd);
+      }
+      .img-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .pdf-preview {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        background: var(--bg3);
+        border-radius: 12px;
+        border: 1px solid var(--bd);
+      }
+      .pdf-preview .p-info {
+        display: flex;
+        flex-direction: column;
+        max-width: 130px;
+      }
+      .pdf-preview strong {
+        font-size: 12px;
+        color: var(--t1);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pdf-preview span {
+        font-size: 10px;
+        color: var(--t3);
+      }
+      .f-rm {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pdf-preview .f-rm {
+        position: relative;
+        top: 0;
+        right: 0;
+        background: transparent;
+        color: var(--t3);
+      }
+      .pdf-preview .f-rm:hover {
+        color: var(--red);
+      }
+
+      /* The main input wrapper ÔÇö pill/rounded-rectangle */
+      .iw {
+        max-width: 740px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-inp);
+        border: 1px solid var(--bd);
+        border-radius: 22px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        overflow: visible;
+        position: relative;
+      }
+      .iw:focus-within,
+      .iw.ht {
+        border-color: var(--bd2);
+        box-shadow: 0 2px 20px var(--shd);
+      }
+
+      /* ÔöÇÔöÇ Model Selector Row (INSIDE input, at top) ÔöÇÔöÇ */
+      .model-row {
+        display: flex;
+        align-items: center;
+        padding: 10px 14px 0;
+        gap: 6px;
+      }
+
+      .model-dd {
+        position: relative;
+      }
+
+      .model-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px 5px 8px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--bd);
+        background: var(--bg3);
+        color: var(--t2);
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .model-btn:hover {
+        background: var(--bgh);
+        border-color: var(--bd2);
+        color: var(--t1);
+      }
+      .model-btn svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+      .model-btn .chev {
+        font-size: 9px;
+        color: var(--t3);
+        margin-left: 2px;
+        transition: transform 0.2s;
+      }
+      .model-btn.open .chev {
+        transform: rotate(180deg);
+      }
+
+      /* Model dropdown menu */
+      .model-menu {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        left: 0;
+        background: var(--bg3);
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 6px;
+        min-width: 250px;
+        max-height: 320px;
+        overflow-y: auto;
+        z-index: 200;
+        box-shadow: 0 12px 36px var(--shd);
+        display: none;
+        animation: menuPop 0.15s ease;
+      }
+      .model-menu.on {
+        display: block;
+      }
+      @keyframes menuPop {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mm-opt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.13s;
+      }
+      .mm-opt:hover {
+        background: var(--bgh);
+      }
+      .mm-opt.sel {
+        background: var(--bga);
+      }
+      .mmo-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          135deg,
+          var(--grad1),
+          var(--grad2),
+          var(--grad3)
+        );
+        color: #fff;
+      }
+      .mmo-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .mmo-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--t1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mmo-desc {
+        font-size: 11px;
+        color: var(--t3);
+        margin-top: 1px;
+      }
+      .mmo-chk {
+        color: var(--grad1);
+        font-size: 12px;
+        opacity: 0;
+      }
+      .mm-opt.sel .mmo-chk {
+        opacity: 1;
+      }
+
+      /* Temperature control */
+      .temp-ctrl {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .temp-lbl {
+        font-size: 11px;
+        color: var(--t3);
+        font-weight: 500;
+      }
+      #temp-input {
+        background: var(--bg3);
+        border: 1px solid var(--bd);
+        color: var(--t1);
+        font-size: 12px;
+        padding: 3px 6px;
+        border-radius: 6px;
+        width: 54px;
+        text-align: center;
+        font-family: var(--font);
+      }
+      #temp-input:focus {
+        outline: none;
+        border-color: var(--bd2);
+      }
+
+      /* ÔöÇÔöÇ Text row (textarea + action buttons) ÔöÇÔöÇ */
+      .text-row {
+        display: flex;
+        align-items: flex-end;
+        padding: 6px 8px 8px 16px;
+      }
+      #msg-inp {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-family: var(--font);
+        font-size: 15px;
+        color: var(--t1);
+        resize: none;
+        max-height: 200px;
+        line-height: 1.55;
+        padding: 6px 4px;
+      }
+      #msg-inp::placeholder {
+        color: var(--t3);
+      }
+
+      /* Action buttons row */
+      .ia {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+
+      /* Icon button base */
+      .ib2 {
+        background: none;
+        border: none;
+        color: var(--t3);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        font-size: 15px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ib2:hover {
+        background: var(--bgh);
+        color: var(--t1);
+      }
+
+      /* Send button */
+      .sbtn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--bd);
+        color: var(--bg);
+        transition:
+          background 0.2s,
+          transform 0.12s;
+        font-size: 14px;
+      }
+      .sbtn.on {
+        background: var(--t1);
+        cursor: pointer;
+      }
+      .sbtn.on:hover {
+        transform: scale(1.06);
+      }
+      .sbtn.on:active {
+        transform: scale(0.94);
+      }
+
+      /* Stop streaming button */
+      .stbtn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--t1);
+        color: var(--bg);
+        cursor: pointer;
+        font-size: 13px;
+        transition: background 0.2s;
+        border: none;
+      }
+      .stbtn:hover {
+        opacity: 0.85;
+      }
+
+      /* Disclaimer */
+      .disc {
+        font-size: 11.5px;
+        color: var(--t3);
+        text-align: center;
+        margin-top: 8px;
+        max-width: 740px;
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           TOASTS
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      #toasts {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        pointer-events: none;
+      }
+      .toast {
+        background: var(--tst);
+        color: var(--t1);
+        padding: 9px 20px;
+        border-radius: 10px;
+        font-size: 13px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        animation:
+          toastIn 0.22s ease,
+          toastOut 0.22s ease 2.2s forwards;
+        white-space: nowrap;
+        border: 1px solid var(--bd);
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes toastOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+      }
+
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+           RESPONSIVE
+        ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+      @media (max-width: 768px) {
+        #sidebar {
+          position: fixed;
+          left: 0;
+          top: 0;
+          height: 100%;
+        }
+        #sidebar.off {
+          transform: translateX(-100%);
+        }
+        .sg {
+          grid-template-columns: 1fr;
+        }
+        .usr .mc {
+          max-width: 88%;
+        }
+        .wt {
+          font-size: 30px;
+        }
+        #inp-area {
+          padding: 6px 12px 14px;
+        }
+        #msgs {
+          padding: 16px 16px 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* Drag-and-drop overlay */
+      #main.drag-over::after {
+        content: 'Drop images, PDFs or text files';
+        position: absolute;
+        inset: 0;
+        background: rgba(66, 133, 244, 0.1);
+        border: 2px dashed var(--grad1);
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: var(--grad1);
+        font-weight: 500;
+        pointer-events: none;
+        z-index: 20;
+      }
+      #main {
+        position: relative;
+      }
+      html { filter: grayscale(1); }
+      [data-theme='dark'] { color-scheme: dark; --bg: #080808; --bg2: #111; --t3: #aaa; --grad1: #bcbcbc; --grad2: #929292; --grad3: #bbb; }
+      [data-theme='light'] { color-scheme: light; --t3: #555; --grad1: #474747; --grad2: #606060; --grad3: #505050; }
+      .guide-controls { padding: 8px 12px; color: var(--t2); font-size: 13px; }
+      .guide-controls select, .guide-controls textarea, #table-sheet { color: var(--t1); background: var(--bg2); border: 1px solid var(--bd2); border-radius: 5px; padding: 4px; }
+      #guide-input:not([hidden]) { display: grid; gap: 4px; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ SIDEBAR ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ -->
+      <aside id="sidebar" role="navigation" aria-label="Chat history">
+        <div class="sb-hd">
+          <div class="sb-brand">
+            <div class="sb-brand-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2L14.09 8.26L21 9.27L16 14.14L17.18 21.02L12 17.77L6.82 21.02L8 14.14L3 9.27L9.91 8.26L12 2Z"
+                  fill="white"
+                />
+              </svg>
+            </div>
+            <span class="sb-brand-name">Portable AI</span>
+          </div>
+          <button class="nc-btn" id="nc-btn" aria-label="New chat">
+            <i class="fa-solid fa-plus"></i>
+            <span>New chat</span>
+          </button>
+        </div>
+
+        <div class="sb-list" id="cv-list"></div>
+
+        <div class="sb-ft">
+          <button
+            class="sf-btn"
+            id="th-sb"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <div class="sf-sp"></div>
+          <button
+            class="sf-btn"
+            id="ca-btn"
+            aria-label="Clear all chats"
+            title="Clear all chats"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </aside>
+
+      <div id="overlay"></div>
+
+      <!-- ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ MAIN ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ -->
+      <main id="main">
+        <!-- Top Bar -->
+        <header id="topbar">
+          <button class="tb-btn" id="sb-tog" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <div class="tb-title" id="tb-title"></div>
+          <div class="tb-sp"></div>
+
+          <button id="sys-prompt-btn" title="System Instructions">
+            <i class="fa-solid fa-sliders"></i>
+            <span class="hidden sm:inline">Instructions</span>
+          </button>
+
+          <!-- HW Stats ÔÇö hidden on mobile -->
+          <div class="hw-bar hidden md:flex" id="hw-bar">
+            <div class="hw-stat">
+              <span style="color: var(--t3); font-size: 10px">CPU</span>
+              <div class="hw-mini-track">
+                <div class="hw-mini-bar cpu" id="cpu-bar"></div>
+              </div>
+              <span class="hw-pct" id="cpu-pct">--%</span>
+            </div>
+            <div class="hw-stat">
+              <span style="color: var(--t3); font-size: 10px">RAM</span>
+              <div class="hw-mini-track">
+                <div class="hw-mini-bar ram" id="ram-bar"></div>
+              </div>
+              <span class="hw-pct" id="ram-pct">--%</span>
+            </div>
+          </div>
+
+          <button
+            class="tb-btn md:hidden"
+            id="th-top"
+            aria-label="Toggle theme"
+          >
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </header>
+
+      <!-- System Prompt Panel (slides down from topbar) -->
+      <div id="sys-panel">
+        <div class="sys-row">
+          <label>System Instructions</label>
+          <textarea id="sys-ta" placeholder="Add context or instructions for this conversation..."></textarea>
+        </div>
+        <div class="sys-actions">
+          <button class="sys-btn primary" id="set-global-btn">
+            Set as Default
+          </button>
+          <button class="sys-btn secondary" id="clear-global-btn">
+            Clear
+          </button>
+        </div>
+      </div>
+
+        <!-- Chat / Messages -->
+        <div id="chat">
+          <!-- Welcome screen -->
+          <div id="welcome">
+            <div class="wl-wrap">
+              <div class="wl-ring"></div>
+              <div class="wl-inner">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2L14.09 8.26L21 9.27L16 14.14L17.18 21.02L12 17.77L6.82 21.02L8 14.14L3 9.27L9.91 8.26L12 2Z"
+                    fill="white"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="wt">Hello</div>
+            <div class="ws">What can I help you with today?</div>
+
+            <div class="sg">
+              <div
+                class="sc"
+                data-prompt="Help me write a professional email to reschedule a meeting"
+              >
+                <div class="si ib"><i class="fa-solid fa-pen-fancy"></i></div>
+                <div class="st">
+                  Help me write a professional email to reschedule a meeting
+                </div>
+              </div>
+              <div
+                class="sc"
+                data-prompt="Explain quantum computing in simple terms"
+              >
+                <div class="si ip"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="st">Explain quantum computing in simple terms</div>
+              </div>
+              <div
+                class="sc"
+                data-prompt="Write a Python function to find prime numbers"
+              >
+                <div class="si it"><i class="fa-solid fa-code"></i></div>
+                <div class="st">
+                  Write a Python function to find prime numbers
+                </div>
+              </div>
+              <div class="sc" data-prompt="Plan a 7-day trip to Tokyo, Japan">
+                <div class="si io"><i class="fa-solid fa-plane"></i></div>
+                <div class="st">Plan a 7-day trip to Tokyo, Japan</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="msgs"></div>
+        </div>
+
+        <!-- Input Area -->
+        <div id="inp-area">
+          <!-- Vision warning -->
+          <div id="vision-warn">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span
+              ><strong id="warn-model"></strong> may require a vision-capable model to process
+              images.</span
+            >
+          </div>
+
+          <!-- Main input wrapper -->
+          <div class="iw" id="iw">
+            <!-- File/image preview bar (inside the box) -->
+            <div class="fbar" id="fbar"></div>
+            <div class="guide-controls">
+              <label>Answer in <select id="guide-platform">
+                <option value="">Chat / Excel</option><option value="spss">SPSS Statistics</option>
+                <option value="tableau">Tableau Desktop</option></select></label>
+              <label id="guide-input" hidden>Column titles
+                <textarea id="guide-columns" rows="2" maxlength="4128" placeholder="One title per line, or attach a dataset"></textarea>
+              </label>
+            </div>
+            <div id="table-controls" hidden style="padding:8px">
+              <label>Analysis <select id="table-sheet" style="max-width:75%"></select></label>
+              <div style="font-size:12px"><span id="table-status" role="status">Ask a question about the attached data.</span></div>
+            </div>
+
+            <!-- Model selector row ÔÇö INSIDE the input box at top -->
+            <div class="model-row">
+              <div class="model-dd" id="model-dd">
+                <button
+                  class="model-btn"
+                  id="model-btn"
+                  aria-label="Select model"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <defs>
+                      <linearGradient
+                        id="mvg"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%"
+                      >
+                        <stop offset="0%" stop-color="var(--grad1)" />
+                        <stop offset="50%" stop-color="var(--grad2)" />
+                        <stop offset="100%" stop-color="var(--grad3)" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M12 2L14.09 8.26L21 9.27L16 14.14L17.18 21.02L12 17.77L6.82 21.02L8 14.14L3 9.27L9.91 8.26L12 2Z"
+                      fill="url(#mvg)"
+                    />
+                  </svg>
+                  <span id="model-name">Loading...</span>
+                  <i class="fa-solid fa-chevron-down chev"></i>
+                </button>
+
+                <!-- Model dropdown (opens upward) -->
+                <div class="model-menu" id="model-menu">
+                  <div
+                    style="
+                      padding: 16px;
+                      font-size: 12px;
+                      color: var(--t3);
+                      text-align: center;
+                    "
+                  >
+                    Connecting to Engine...
+                  </div>
+                </div>
+              </div>
+              <div class="temp-ctrl">
+                <label class="temp-lbl">Temp</label>
+                <input
+                  type="number"
+                  id="temp-input"
+                  value="0"
+                  min="0"
+                  max="2"
+                  step="0.1"
+                />
+              </div>
+            </div>
+
+            <!-- Textarea + send row -->
+            <div class="text-row">
+              <textarea
+                id="msg-inp"
+                placeholder="Ask anything..."
+                rows="1"
+                aria-label="Message input"
+              ></textarea>
+              <div class="ia">
+                <button
+                  class="ib2"
+                  id="att-btn"
+                  aria-label="Attach file"
+                  title="Attach spreadsheets, data tables, images, PDFs, or text files (8 files, 10 MiB each, 20 MiB combined)"
+                >
+                  <i class="fa-solid fa-paperclip"></i>
+                </button>
+                <input
+                  type="file"
+                  id="f-inp"
+                  hidden
+                  multiple
+                  accept="image/png,image/jpeg,image/webp,image/gif,.pdf,.txt,.md,.csv,.tsv,.xlsx,.xlsm,.xls,.sav,.zsav,.twbx,.sps,.json"
+                />
+                <button
+                  class="ib2 sbtn"
+                  id="send-btn"
+                  aria-label="Send message"
+                  disabled
+                >
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="disc">
+            Responses are generated locally. May contain inaccuracies.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <div id="toasts"></div>
+
+    <script>
+      /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+   Portable AI ÔÇö Fast Chat ┬À Core Logic (unchanged)
+   ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
+
+      // ÔöÇÔöÇ Config ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      const IS_SERVED =
+        location.protocol === 'http:' || location.protocol === 'https:';
+      const OLLAMA = '/ollama';
+      const preferences = new Map();
+      const MIB = 1024 * 1024;
+      const ATTACHMENT_LIMITS = {
+        count: 8,
+        fileBytes: 10 * MIB,
+        totalBytes: 20 * MIB,
+        documentBytes: 256 * 1024,
+        pdfPages: 200,
+        requestBytes: 32 * MIB,
+      };
+      const IMAGE_TYPES = new Map([
+        ['png', 'image/png'],
+        ['jpg', 'image/jpeg'],
+        ['jpeg', 'image/jpeg'],
+        ['webp', 'image/webp'],
+        ['gif', 'image/gif'],
+      ]);
+      const encoder = new TextEncoder();
+      const VISION_MODELS = [
+        'llava',
+        'moondream',
+        'bakllava',
+        'vision',
+        'minicpm-v',
+        'cogvlm',
+        'qwen-vl',
+        'phi-3-vision',
+      ];
+
+    const S = {
+      convs: [],
+      curId: null,
+      theme: preferences.get('g-theme') || 'dark',
+      sbOpen: window.innerWidth > 768,
+      streaming: false,
+      abort: null,
+      models: [],
+      model: preferences.get('g-model') || '',
+      engineReady: false,
+      globalSys: '',
+
+        // Attachments (multi-file)
+        attachments: [],
+        attaching: false,
+      };
+
+      // ÔöÇÔöÇ DOM ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => document.querySelectorAll(s);
+
+      const D = {
+        sb: $('#sidebar'),
+        ov: $('#overlay'),
+        cvList: $('#cv-list'),
+        welcome: $('#welcome'),
+        msgs: $('#msgs'),
+        chat: $('#chat'),
+        inp: $('#msg-inp'),
+        iw: $('#iw'),
+        send: $('#send-btn'),
+        att: $('#att-btn'),
+        fInp: $('#f-inp'),
+        fBar: $('#fbar'),
+        nc: $('#nc-btn'),
+        sbTog: $('#sb-tog'),
+        thTop: $('#th-top'),
+        thSb: $('#th-sb'),
+        ca: $('#ca-btn'),
+        toasts: $('#toasts'),
+        modelBtn: $('#model-btn'),
+        modelMenu: $('#model-menu'),
+        modelName: $('#model-name'),
+        tbTitle: $('#tb-title'),
+        modelDd: $('#model-dd'),
+
+      // Extensions
+      sysBtn: $('#sys-prompt-btn'),
+      sysPanel: $('#sys-panel'),
+      sysTa: $('#sys-ta'),
+      sysSet: $('#set-global-btn'),
+      sysClr: $('#clear-global-btn'),
+      warn: $('#vision-warn'),
+      warnModel: $('#warn-model'),
+    };
+
+      // ÔöÇÔöÇ Init ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      async function init() {
+        setupMarked();
+        applyTheme(S.theme);
+        if (!S.sbOpen) D.sb.classList.add('off');
+
+        await loadGlobalPrompt();
+        await fetchModels();
+        await load();
+
+        renderSB();
+        renderChat();
+        bind();
+
+        if (S.convs.length > 0) switchConv(S.convs[0].id);
+        else D.sysTa.value = S.globalSys;
+
+        pollHW();
+        setInterval(pollHW, 5000);
+        setInterval(fetchModels, 15000);
+      }
+
+      // ÔöÇÔöÇ Hardware Stats ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      async function pollHW() {
+        if (!IS_SERVED) return;
+        try {
+          const r = await fetch('/api/stats');
+          if (!r.ok) return;
+          const d = await r.json();
+          if (d.ram_percent === -1) return;
+          setBar('cpu', d.cpu_percent);
+          setBar('ram', d.ram_percent);
+        } catch {}
+      }
+      function setBar(type, pct) {
+        const bar = $(`#${type}-bar`);
+        const lbl = $(`#${type}-pct`);
+        if (!bar) return;
+        bar.style.transform = `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`;
+        lbl.textContent = pct + '%';
+        lbl.className =
+          'hw-pct' + (pct >= 90 ? ' danger' : pct >= 70 ? ' warn' : '');
+      }
+
+    // Global Prompt
+    async function loadGlobalPrompt() {
+      if (IS_SERVED) {
+        try {
+          const r = await fetch('/api/settings');
+          if (r.ok) {
+            const s = await r.json();
+            S.globalSys = typeof s.globalSystemPrompt === 'string' ? s.globalSystemPrompt : '';
+          }
+        } catch { }
+      } else {
+        S.globalSys = preferences.get('globalSystemPrompt') || '';
+      }
+      updateSysUI();
+    }
+    async function persistSettings(settings) {
+      if (IS_SERVED) {
+        const response = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(settings),
+        });
+        if (!response.ok) throw new Error(await readResponseError(response, 'Save failed'));
+      } else {
+        for (const [key, value] of Object.entries(settings)) preferences.set(key, value);
+      }
+    }
+
+    async function setDefaultPrompt(prompt) {
+      try {
+        await persistSettings({ globalSystemPrompt: prompt });
+        S.globalSys = prompt;
+        updateSysUI();
+        toast(prompt ? 'Default prompt saved' : 'Default prompt cleared');
+        return true;
+      } catch (err) {
+        toast('Could not save the default prompt. ' + err.message);
+        return false;
+      }
+    }
+
+    function saveGlobalPrompt() {
+      return setDefaultPrompt(D.sysTa.value.trim());
+    }
+
+    async function clearGlobalPrompt() {
+      if (await setDefaultPrompt('')) D.sysTa.value = '';
+    }
+
+    function updateSysUI() {
+      if (S.globalSys) D.sysBtn.classList.add('has-global');
+      else D.sysBtn.classList.remove('has-global');
+    }
+
+      // ÔöÇÔöÇ Models ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      function isVision(name) {
+        const model = S.models.find((row) => row.name === name);
+        if (typeof model?.vision === 'boolean') return model.vision;
+        return VISION_MODELS.some((v) =>
+          (name || '').toLowerCase().includes(v),
+        );
+      }
+
+      async function fetchModels() {
+        try {
+          const r = await fetch(OLLAMA + '/api/tags');
+          if (!r.ok) throw new Error();
+          const d = await r.json();
+          S.models = Array.isArray(d.models)
+            ? d.models.filter((m) => typeof m?.name === 'string' && m.name.trim())
+            : [];
+          S.engineReady = S.models.length > 0;
+          renderModelMenu();
+          if (
+            S.models.length &&
+            (!S.model || !S.models.find((m) => m.name === S.model))
+          ) {
+            applyModel(S.models[0].name);
+          } else if (S.models.length && S.model) {
+            applyModel(S.model);
+          } else if (!S.models.length) {
+            S.model = '';
+            D.modelName.textContent = 'No models installed';
+            D.modelMenu.innerHTML =
+              '<div style="padding:16px;font-size:12px;color:var(--t3);text-align:center;">No models installed</div>';
+          }
+          updateSend();
+        } catch {
+          S.models = [];
+          S.model = '';
+          S.engineReady = false;
+          D.modelName.textContent = 'Engine Offline';
+          D.modelMenu.innerHTML =
+            '<div style="padding:16px;font-size:12px;color:var(--red);text-align:center;">Engine Offline</div>';
+          updateSend();
+        }
+      }
+
+      function renderModelMenu() {
+        if (!S.models.length) {
+          D.modelMenu.innerHTML =
+            '<div style="padding:16px;font-size:12px;color:var(--t3);text-align:center;">No models installed</div>';
+          return;
+        }
+        D.modelMenu.innerHTML = S.models
+          .map(
+            (m) => `
+        <div class="mm-opt ${m.name === S.model ? 'sel' : ''}" data-model="${escAttr(m.name)}">
+            <div class="mmo-icon"><i class="fa-solid ${isVision(m.name) ? 'fa-eye' : 'fa-microchip'}"></i></div>
+            <div class="mmo-info">
+                <div class="mmo-name">${esc(m.name)}</div>
+                ${m.size > 0 ? '<div class="mmo-desc">' + (m.size / 1e9).toFixed(1) + ' GB</div>' : ''}
+            </div>
+            <i class="fa-solid fa-check mmo-chk"></i>
+        </div>`,
+          )
+          .join('');
+
+        $$('.mm-opt').forEach((opt) =>
+          opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const model = opt.dataset.model;
+            applyModel(model);
+            const conv = getConv();
+            if (conv && !S.streaming) {
+              conv.model = model;
+              save();
+            }
+            toggleModelMenu(false);
+          }),
+        );
+      }
+
+      function applyModel(model) {
+        S.model = model;
+        preferences.set('g-model', model);
+        D.modelName.textContent = model;
+        $$('.mm-opt').forEach((opt) =>
+          opt.classList.toggle('sel', opt.dataset.model === model),
+        );
+        checkVisionWarn();
+        updateSend();
+      }
+
+      function toggleModelMenu(show) {
+        const isOpen = D.modelMenu.classList.contains('on');
+        const shouldOpen = show !== undefined ? show : !isOpen;
+        D.modelMenu.classList.toggle('on', shouldOpen);
+        D.modelBtn.classList.toggle('open', shouldOpen);
+      }
+
+      // ÔöÇÔöÇ File Attachments ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      async function handleAttach(files) {
+        if (tableBusy) return;
+        if (S.attaching) {
+          toast('Wait for the current attachments to finish loading');
+          return;
+        }
+        if (!files?.length) return;
+
+        S.attaching = true;
+        updateSend();
+        const errors = [];
+        try {
+          for (const file of Array.from(files)) {
+            if (S.attachments.length >= ATTACHMENT_LIMITS.count) {
+              errors.push('You can attach up to 8 files per message');
+              break;
+            }
+            try {
+              if (file.size === 0) throw new Error('The file is empty');
+              if (file.size > ATTACHMENT_LIMITS.fileBytes) {
+                throw new Error('The file exceeds the 10 MiB limit');
+              }
+              const totalBytes = S.attachments.reduce((total, a) => total + a.bytes, file.size);
+              if (totalBytes > ATTACHMENT_LIMITS.totalBytes) {
+                throw new Error('Attachments exceed 20 MiB combined');
+              }
+              const docBytes = S.attachments.reduce((total, a) => total + (a.textBytes || 0), 0);
+              const attachment = await readAttachment(file, ATTACHMENT_LIMITS.documentBytes - docBytes);
+              S.attachments.push({ id: gid(), name: file.name, bytes: file.size, ...attachment });
+              renderAttachmentBar();
+            } catch (err) {
+              if (errors.length < 3) errors.push(file.name + ' — ' + (err.message || 'Could not read the file'));
+            }
+          }
+        } finally {
+          S.attaching = false;
+          checkVisionWarn();
+          updateSend();
+        }
+        errors.forEach(toast);
+      }
+
+      async function readAttachment(file, availableTextBytes) {
+        const extension = file.name.split('.').pop().toLowerCase();
+        if (IS_SERVED && ['xlsx', 'xlsm', 'xls', 'csv', 'tsv', 'sav', 'zsav', 'twbx'].includes(extension)) {
+          const response = await fetch('/api/table/import/' + extension, { method: 'POST', body: file });
+          if (!response.ok) throw new Error(await readResponseError(response, 'Table import failed'));
+          const { sheets } = await response.json();
+          const text = JSON.stringify(sheets);
+          const textBytes = encoder.encode(text).length;
+          if (textBytes > availableTextBytes) throw documentLimitError();
+          return { type: 'doc', kind: 'table', sheets, text, textBytes };
+        }
+        const mime = IMAGE_TYPES.get(extension) ||
+          [...IMAGE_TYPES.values()].find((type) => type === file.type);
+        if (mime) {
+          const validImage = await checkImage(file, mime);
+          if (!validImage) throw new Error('Invalid image data or file extension');
+          const previewUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('Could not read the image'));
+            reader.readAsDataURL(new Blob([file], { type: mime }));
+          });
+          return { type: 'image', mime, b64: previewUrl.split(',')[1], previewUrl };
+        }
+        if (file.type === 'application/pdf' || extension === 'pdf') {
+          return readPdf(file, availableTextBytes);
+        }
+        if (file.type === 'text/plain' || ['txt', 'md', 'csv', 'tsv', 'json', 'sps'].includes(extension)) {
+          if (file.size > availableTextBytes) throw documentLimitError();
+          let text;
+          try {
+            text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+          } catch {
+            throw new Error('Could not read the file as UTF-8 text');
+          }
+          if (!text.trim() || text.includes('\0')) throw new Error('No readable text found');
+          return { type: 'doc', kind: 'text', text, textBytes: encoder.encode(text).length };
+        }
+        if (['twb', 'hyper', 'tde', 'spv'].includes(extension)) {
+          throw new Error('Export the data or crosstab to CSV or XLSX for calculation');
+        }
+        throw new Error('Use XLSX, XLSM, XLS, CSV, TSV, SAV, ZSAV, TWBX, an image, PDF, or text file');
+      }
+
+      async function checkImage(file, mime) {
+        const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+        const ascii = String.fromCharCode(...bytes);
+        if (mime === 'image/png') return ascii.startsWith('\x89PNG\r\n\x1a\n');
+        if (mime === 'image/jpeg') return ascii.startsWith('\xff\xd8\xff');
+        if (mime === 'image/webp') return ascii.startsWith('RIFF') && ascii.slice(8, 12) === 'WEBP';
+        return ascii.startsWith('GIF87a') || ascii.startsWith('GIF89a');
+      }
+
+      function documentLimitError() {
+        return new Error('Extracted document text exceeds 256 KiB combined. Split it across chats.');
+      }
+
+      function removeAttachment(id) {
+        if (tableBusy) return;
+        S.attachments = S.attachments.filter((a) => a.id !== id);
+        renderAttachmentBar();
+        checkVisionWarn();
+        updateSend();
+      }
+
+      function clearAttachments() {
+        if (!S.attachments.length) return;
+        S.attachments = [];
+        renderAttachmentBar();
+        checkVisionWarn();
+        updateSend();
+      }
+
+      function renderAttachmentBar() {
+        if (!S.attachments.length) {
+          D.fBar.classList.remove('on');
+          D.fBar.innerHTML = '';
+          return;
+        }
+
+        D.fBar.classList.add('on');
+        D.fBar.innerHTML = S.attachments
+          .map((a) => {
+            if (a.type === 'image') {
+              return `<div class="img-preview"><img src="${a.previewUrl}" alt="${escAttr(a.name)}"><button class="f-rm" onclick="removeAttachment('${a.id}')"><i class="fa-solid fa-xmark"></i></button></div>`;
+            }
+            const icon = a.kind === 'pdf' ? 'fa-file-pdf' : 'fa-file-lines';
+            const meta =
+              a.kind === 'table' ? a.sheets.length + ' worksheet(s)' : a.kind === 'pdf'
+                ? `${a.pages || '?'} page${a.pages === 1 ? '' : 's'}`
+                : `Text file · ~${(a.text || '').length.toLocaleString()} chars`;
+            return `<div class="pdf-preview"><i class="fa-solid ${icon}" style="color:var(--grad1);font-size:22px;"></i><div class="p-info"><strong>${esc(a.name)}</strong><span>${meta}</span></div><button class="f-rm" onclick="removeAttachment('${a.id}')"><i class="fa-solid fa-xmark"></i></button></div>`;
+          })
+          .join('');
+      }
+
+      function checkVisionWarn() {
+        const hasImage = S.attachments.some((a) => a.type === 'image');
+        if (!hasImage) {
+          D.warn.classList.remove('on');
+          return;
+        }
+        if (!isVision(S.model)) {
+          D.warnModel.textContent = S.model;
+          D.warn.classList.add('on');
+        } else D.warn.classList.remove('on');
+      }
+
+      let pdfJsPromise;
+      function loadPdfJs() {
+        if (!pdfJsPromise) {
+          pdfJsPromise = import('./vendor/pdf.min.mjs').then((library) => {
+            library.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', location.href).href;
+            return library;
+          }).catch(() => {
+            pdfJsPromise = null;
+            throw new Error('The bundled PDF reader is unavailable');
+          });
+        }
+        return pdfJsPromise;
+      }
+
+      async function readPdf(file, availableTextBytes) {
+        const library = await loadPdfJs();
+        const task = library.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false });
+        try {
+          const pdf = await task.promise;
+          if (pdf.numPages > ATTACHMENT_LIMITS.pdfPages) {
+            throw new Error('The PDF exceeds the 200-page limit');
+          }
+          const pages = [];
+          let textBytes = 0;
+          const unreadable = [];
+          for (let page = 1; page <= pdf.numPages; page++) {
+            const content = await (await pdf.getPage(page)).getTextContent();
+            const text = content.items.map((item) =>
+              (item.str || '') + (item.hasEOL ? '\n' : ' '),
+            ).join('').trim();
+            if (!text) unreadable.push(page);
+            const block = '--- Page ' + page + ' ---\n' + (text || '[No extractable text]') + '\n\n';
+            textBytes += encoder.encode(block).length;
+            if (textBytes > availableTextBytes) throw documentLimitError();
+            pages.push(block);
+          }
+          if (unreadable.length === pdf.numPages) {
+            throw new Error('No extractable text. Run OCR on scanned PDFs first.');
+          }
+          if (unreadable.length) {
+            toast(file.name + ' — ' + unreadable.length + ' page(s) had no extractable text');
+          }
+          return { type: 'doc', kind: 'pdf', pages: pdf.numPages, text: pages.join(''), textBytes };
+        } catch (err) {
+          if (err.name === 'PasswordException') throw new Error('Password-protected PDFs are unsupported');
+          throw err;
+        } finally {
+          await task.destroy().catch(() => {});
+        }
+      }
+
+      // ÔöÇÔöÇ Conversation CRUD ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      function createConv() {
+        if (tableBusy) return;
+        const c = {
+          id: gid(),
+          title: 'New chat',
+          msgs: [],
+          ts: Date.now(),
+          model: S.model,
+          sys: S.globalSys,
+        };
+        S.convs.unshift(c);
+        save();
+        switchConv(c.id);
+        renderSB();
+        D.inp.focus();
+      }
+
+      function delConv(id) {
+        if (tableBusy) return;
+        if (S.streaming) return;
+        S.convs = S.convs.filter((c) => c.id !== id);
+        save();
+        if (S.curId === id) {
+          S.curId = null;
+          S.convs.length > 0 ? switchConv(S.convs[0].id) : renderChat();
+        }
+        renderSB();
+        toast('Chat deleted');
+      }
+
+      function clearAll() {
+        if (tableBusy) return;
+        S.convs = [];
+        S.curId = null;
+        updateSend();
+        save();
+        renderSB();
+        renderChat();
+        toast('All chats cleared');
+      }
+
+      function switchConv(id) {
+        if (tableBusy) return;
+        S.curId = id;
+        updateSend();
+        const conv = getConv();
+        if (conv?.model && S.models.some((model) => model.name === conv.model)) applyModel(conv.model);
+        D.sysTa.value = conv?.sys ?? S.globalSys;
+        renderChat();
+        renderSB();
+        updateTitle();
+        if (window.innerWidth <= 768) toggleSB(false);
+      }
+      function getConv() {
+        return S.convs.find((c) => c.id === S.curId);
+      }
+
+      // ÔöÇÔöÇ Send / Stream to Ollama ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      let tableBusy = false;
+      let tableSignature = '';
+      function availableTables() {
+        const incoming = S.attachments.flatMap(a =>
+          (a.sheets || []).map(sheet => ({ source: a.id, file: a.name, sheet })),
+        );
+        const history = getConv()?.msgs || [];
+        const prior = history.slice().reverse().find(m => Array.isArray(m._tables))?._tables || [];
+        const replaced = new Set(incoming.map(t => t.file));
+        return [...prior.filter(t => !replaced.has(t.file)), ...incoming];
+      }
+
+      function updateTableSelector() {
+        const tables = availableTables();
+        const select = $('#table-sheet');
+        const mixed = S.attachments.some(a => !a.sheets);
+        const guide = $('#guide-platform').value;
+        const signature = JSON.stringify([guide, S.curId, S.attachments.map(a => a.id), tables.map(t => [t.file, t.sheet.name])]);
+        if (signature !== tableSignature) {
+          tableSignature = signature;
+          select.replaceChildren();
+          if (tables.length) select.add(new Option('Model chooses the worksheet and calculation', 'auto'));
+          if (guide || !mixed) tables.forEach((t, i) => select.add(new Option((guide ? '' : 'Local calculator · ') + t.file + ' / ' + t.sheet.name, String(i))));
+        }
+        $('#table-controls').hidden = !tables.length;
+        return tables.length > 0;
+      }
+
+      async function calculateTable(question) {
+        const tables = availableTables();
+        const choice = tables[Number($('#table-sheet').value)];
+        const platform = $('#guide-platform').value;
+        const automatic = !!platform || $('#table-sheet').value === 'auto';
+        if (platform && S.attachments.some(a => !a.sheets)) { toast('Guide mode accepts column titles or a table. Remove other attachments.'); return; }
+        if (!choice && !automatic) return;
+        if (automatic && !S.engineReady) { toast('Start the local inference engine to ask the model'); return; }
+        if (!question.trim()) { toast('Enter a question or formula for the selected worksheet'); return; }
+        tableBusy = true;
+        const controller = new AbortController();
+        S.abort = controller;
+        const model = S.model;
+        $('#table-status').textContent = automatic ? 'The model is analysing the workbook…' : 'Calculating…';
+        D.inp.readOnly = true;
+        updateSend();
+        try {
+          const history = (getConv()?.msgs || []).map(m => ({
+            role: m.role, content: m.displayContent ?? m.content, documents:m._supportingDocs,
+          }));
+          const documents = S.attachments.filter(a => a.type === 'doc' && !a.sheets).map(a => ({name:a.name, text:a.text}));
+          const images = S.attachments.filter(a => a.type === 'image').map(a => a.b64);
+          const columns = $('#guide-columns').value.split(/\r?\n/).map(c => c.trim()).filter(Boolean);
+          const payload = platform ? {platform, question, model, columns, tables:choice ? [choice] : tables}
+            : automatic
+            ? {model, question, tables, history, documents, images, instructions:D.sysTa.value.trim()}
+            : {question, sheet:choice.sheet, siblings:tables.filter(t => t.source === choice.source && t !== choice).map(t => t.sheet)};
+          const body = JSON.stringify(payload);
+          if (new Blob([body]).size > ATTACHMENT_LIMITS.requestBytes) throw new Error('Analysis request exceeds 32 MiB.');
+          const response = await fetch(platform ? '/api/table/guide' : automatic ? '/api/table/ask' : '/api/table/solve', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal:controller.signal,
+          });
+          if (!response.ok) throw new Error(await readResponseError(response, 'Calculation failed'));
+          const { answer } = await response.json();
+          let conv = getConv();
+          if (!conv) {
+            conv = { id: gid(), title: question.slice(0,40), msgs: [], ts: Date.now(), model: S.model, sys: D.sysTa.value.trim() };
+            S.convs.unshift(conv);
+            S.curId = conv.id;
+          }
+          if (!conv.msgs.length) conv.title = question.slice(0, 40);
+          if (automatic) conv.model = model;
+          const msg = { id: gid(), role: 'user', content: question, ts: Date.now() };
+          if (S.attachments.length) {
+            msg._tables = tables;
+            msg._attachments = S.attachments.map(a => ({ type: a.type, name: a.name, kind: a.kind, mime:a.mime }));
+            if (images.length) msg.images = images;
+            if (documents.length) msg._supportingDocs = documents;
+          }
+          conv.msgs.push(msg, {id: gid(), role: 'assistant', content: answer, ts: Date.now()});
+          D.inp.value = '';
+          clearAttachments();
+          updateTableSelector();
+          if (choice || !platform) $('#table-sheet').value = platform || !automatic ? String(tables.indexOf(choice)) : 'auto';
+          save();
+          renderChat();
+          renderSB();
+          autoResize();
+        } catch (err) {
+          toast(err.name === 'AbortError' ? 'Analysis stopped' : err.message);
+        } finally {
+          S.abort = null;
+          $('#table-status').textContent = 'Ask a question about the attached data.';
+          tableBusy = false;
+          D.inp.readOnly = false;
+          updateSend();
+        }
+      }
+
+      async function sendMsg(text) {
+        if (S.streaming || S.attaching || tableBusy) return;
+        if (updateTableSelector() || $('#guide-platform').value) return calculateTable(text);
+        if (!S.engineReady || !S.models.some((model) => model.name === S.model)) {
+          toast(S.models.length ? 'Select an available model' : 'No models available');
+          return;
+        }
+
+        const baseText = text.trim();
+        if (!baseText && !S.attachments.length) return;
+        const documents = S.attachments.filter((a) => a.type === 'doc');
+        const images = S.attachments.filter((a) => a.type === 'image');
+        let content = baseText;
+        if (documents.length) {
+          const blocks = documents.map((a, i) =>
+            'Document ' + (i + 1) + ': ' + JSON.stringify(a.name) + '\n\n' + a.text,
+          );
+          content = 'Attached document context:\n\n' + blocks.join('\n\n====================\n\n') +
+            '\n\n---\nUser: ' + (baseText || '[no text]');
+        }
+
+        const userMessage = { id: gid(), role: 'user', content, displayContent: baseText, ts: Date.now() };
+        if (S.attachments.some(a => a.sheets)) userMessage._tables = availableTables();
+        if (images.length) userMessage.images = images.map((a) => a.b64);
+        if (S.attachments.length) {
+          userMessage._attachments = S.attachments.map(({ id, type, kind, name, mime }) => ({
+            id, type, kind, name, mime,
+          }));
+        }
+
+        let conv = getConv();
+        const systemPrompt = D.sysTa.value.trim();
+        const history = [...(conv?.msgs || []), userMessage];
+        const hasAttachments = history.some((msg) => msg._attachments?.length || msg.images?.length);
+        const messages = history
+          .filter((msg) => !msg.error && (msg.content || msg.images?.length))
+          .map((msg) => {
+            let content = msg.content;
+            if (msg._tables && !content.startsWith('Attached document context:')) {
+              content += '\nWorkbook rows in original Excel order:\n' + JSON.stringify(msg._tables);
+            }
+            return msg.images ? { role: msg.role, content, images: msg.images } : { role: msg.role, content };
+          });
+        if (systemPrompt) messages.unshift({ role: 'system', content: systemPrompt });
+        const temperature = $('#temp-input').valueAsNumber;
+        const body = JSON.stringify({
+          model: S.model,
+          messages,
+          stream: true,
+          ...(hasAttachments ? { truncate: false, shift: false } : {}),
+          options: { temperature: Number.isFinite(temperature) ? Math.max(0, Math.min(2, temperature)) : 0 },
+        });
+        if (new Blob([body]).size > ATTACHMENT_LIMITS.requestBytes) {
+          toast('This request exceeds 32 MiB. Remove attachments or start a new chat to clear the prompt history.');
+          return;
+        }
+
+        if (!conv) {
+          conv = { id: gid(), title: 'New chat', msgs: [], ts: Date.now() };
+          S.convs.unshift(conv);
+          S.curId = conv.id;
+        }
+        conv.model = S.model;
+        conv.sys = systemPrompt;
+        conv.msgs.push(userMessage);
+        if (conv.msgs.length === 1) {
+          const title = baseText || S.attachments[0].name;
+          conv.title = title.slice(0, 40) + (title.length > 40 ? '...' : '');
+        }
+
+        D.inp.value = '';
+        autoResize();
+        clearAttachments();
+        save();
+        renderSB();
+        updateTitle();
+        await streamOllama(conv, body);
+      }
+
+      async function readResponseError(response, fallback) {
+        const text = await response.text();
+        try {
+          const error = JSON.parse(text).error;
+          return error?.message || (typeof error === 'string' ? error : fallback);
+        } catch {
+          return text.trim().slice(0, 500) || fallback;
+        }
+      }
+
+      async function* readJsonLines(stream) {
+        const reader = stream.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+            let end;
+            while ((end = buffer.indexOf('\n')) !== -1) {
+              const line = buffer.slice(0, end).trim();
+              buffer = buffer.slice(end + 1);
+              if (line) yield JSON.parse(line);
+            }
+            if (done) {
+              if (buffer.trim()) yield JSON.parse(buffer);
+              return;
+            }
+          }
+        } finally {
+          await reader.cancel().catch(() => {});
+          reader.releaseLock();
+        }
+      }
+
+      async function streamOllama(conv, body) {
+        S.streaming = true;
+        updateSend();
+
+        const aiMsg = {
+          id: gid(),
+          role: 'assistant',
+          content: '',
+          pending: true,
+          status: 'Thinking',
+          metrics: {
+            outputTokens: 0,
+            liveTokens: 0,
+            tokensPerSecond: 0,
+            elapsedMs: 0,
+            done: false,
+          },
+          ts: Date.now(),
+          liked: false,
+          disliked: false,
+        };
+        conv.msgs.push(aiMsg);
+        renderChat();
+        scrollEnd();
+
+        const statusTimers = [
+          setTimeout(() => updatePendingStatus(aiMsg, 'Warming up model'), 1800),
+          setTimeout(() => updatePendingStatus(aiMsg, 'Still working'), 7000),
+        ];
+
+        S.abort = new AbortController();
+        const startedAt = performance.now();
+        let liveRenderTimer = null;
+        try {
+          const res = await fetch(OLLAMA + '/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            signal: S.abort.signal,
+          });
+          if (!res.ok) {
+            const message = await readResponseError(res, 'Engine error ' + res.status);
+            throw new Error(message);
+          }
+          if (!res.body) throw new Error('The engine returned an empty response');
+          let lastLiveRender = 0;
+          const paintLive = (force = false) => {
+            const contentEl = getMsgContentEl(aiMsg.id);
+            if (!contentEl) return;
+            const now = performance.now();
+            const wait = Math.max(0, 90 - (now - lastLiveRender));
+            if (!force && wait > 0) {
+              if (!liveRenderTimer) {
+                liveRenderTimer = setTimeout(() => {
+                  liveRenderTimer = null;
+                  paintLive(true);
+                }, wait);
+              }
+              return;
+            }
+            if (liveRenderTimer) {
+              clearTimeout(liveRenderTimer);
+              liveRenderTimer = null;
+            }
+            lastLiveRender = now;
+            contentEl.innerHTML = renderStreamingMd(aiMsg.content);
+            scrollEnd();
+          };
+
+          let completed = false;
+          for await (const record of readJsonLines(res.body)) {
+            if (record.error) throw new Error(record.error);
+            const text = record.message?.content;
+            aiMsg.metrics.elapsedMs = performance.now() - startedAt;
+            if (text) {
+              aiMsg.pending = false;
+              aiMsg.status = '';
+              aiMsg.content += text;
+              aiMsg.metrics.liveTokens = estimateTokens(aiMsg.content);
+              aiMsg.metrics.tokensPerSecond = calcTokensPerSecond(aiMsg.metrics.liveTokens, aiMsg.metrics.elapsedMs);
+              updateMsgStats(aiMsg);
+              paintLive(text.includes('\n'));
+            }
+            if (record.done) {
+              completed = true;
+              if (Number.isFinite(record.eval_count)) aiMsg.metrics.outputTokens = record.eval_count;
+              else aiMsg.metrics.outputTokens = estimateTokens(aiMsg.content);
+              if (Number.isFinite(record.prompt_eval_count)) aiMsg.metrics.promptTokens = record.prompt_eval_count;
+              if (Number.isFinite(record.total_duration)) aiMsg.metrics.ollamaMs = record.total_duration / 1000000;
+              break;
+            }
+          }
+          if (!completed) throw new Error('The model response ended before completion');
+        } catch (err) {
+          aiMsg.metrics.elapsedMs = performance.now() - startedAt;
+          aiMsg.metrics.outputTokens = estimateTokens(aiMsg.content);
+          if (err.name === 'AbortError') aiMsg.metrics.stopped = true;
+          else aiMsg.error = err.message;
+        } finally {
+          if (liveRenderTimer) clearTimeout(liveRenderTimer);
+          statusTimers.forEach(clearTimeout);
+          aiMsg.pending = false;
+          aiMsg.status = '';
+          aiMsg.metrics.done = true;
+          aiMsg.metrics.tokensPerSecond = calcTokensPerSecond(aiMsg.metrics.outputTokens, aiMsg.metrics.elapsedMs);
+          S.streaming = false;
+          S.abort = null;
+          updateSend();
+          save();
+          if (getConv() === conv) {
+            renderChat();
+            D.inp.focus();
+          }
+        }
+      }
+
+      function stopStream() {
+        if (S.abort) S.abort.abort();
+      }
+
+      function updatePendingStatus(msg, status) {
+        if (!S.streaming || !msg.pending || msg.content) return;
+        msg.status = status;
+        const el = getMsgContentEl(msg.id);
+        if (el) el.innerHTML = renderThinking(status);
+      }
+
+      // ÔöÇÔöÇ Markdown ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      function setupMarked() {
+        if (typeof marked === 'undefined') return;
+        const rdr = new marked.Renderer();
+        rdr.html = (html) => esc(html);
+        rdr.image = (_href, _title, text) => esc(text);
+        rdr.link = (href, title, text) => {
+          let url;
+          try {
+            url = new URL(href);
+          } catch {
+            return text;
+          }
+          if (!['https:', 'http:', 'mailto:'].includes(url.protocol)) return text;
+          return `<a href="${escAttr(url.href)}" title="${escAttr(title || '')}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+        };
+        rdr.code = (code, lang) => {
+          const sl = escAttr(lang || '');
+          const dl = sl || 'code';
+          let hi = esc(code);
+          if (typeof hljs !== 'undefined') {
+            try {
+              hi =
+                lang && hljs.getLanguage(lang)
+                  ? hljs.highlight(code, { language: lang }).value
+                  : hljs.highlightAuto(code).value;
+            } catch {}
+          }
+          return `<div class="cblk"><div class="cbh"><span>${dl}</span><button class="cbc-btn" onclick="copyCB(this)"><i class="fa-regular fa-copy"></i> Copy</button></div><pre><code class="hljs${sl ? ' language-' + sl : ''}">${hi}</code></pre></div>`;
+        };
+        marked.setOptions({ gfm: true, breaks: true, renderer: rdr });
+      }
+      function renderMd(text) {
+        if (typeof marked === 'undefined')
+          return esc(text).replace(/\n/g, '<br>');
+        return marked.parse(text, { breaks: true });
+      }
+
+      function renderStreamingMd(text) {
+        if (!text) return '';
+        let safeText = text;
+        const fenceCount = (safeText.match(/(^|\n)```/g) || []).length;
+        if (fenceCount % 2 === 1) safeText += '\n```';
+        return renderMd(safeText);
+      }
+
+      // ÔöÇÔöÇ Rendering ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      function renderSB() {
+        D.cvList.innerHTML = S.convs
+          .map(
+            (c) => `
+        <div class="cv ${c.id === S.curId ? 'act' : ''}" onclick="switchConv('${c.id}')">
+            <i class="fa-regular fa-message ci"></i>
+            <span class="ct">${esc(c.title)}</span>
+            <button class="cd" onclick="event.stopPropagation();delConv('${c.id}')" aria-label="Delete chat">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+        </div>`,
+          )
+          .join('');
+      }
+
+      function renderChat() {
+        const conv = getConv();
+        if (!conv || conv.msgs.length === 0) {
+          D.welcome.style.display = 'flex';
+          D.msgs.classList.remove('on');
+          D.msgs.innerHTML = '';
+          D.tbTitle.textContent = '';
+          return;
+        }
+        D.welcome.style.display = 'none';
+        D.msgs.classList.add('on');
+        D.tbTitle.textContent = conv.title;
+
+        D.msgs.innerHTML = conv.msgs
+          .map((msg, i) =>
+            msg.role === 'user'
+              ? renderUser(msg)
+              : renderAI(msg, i === conv.msgs.length - 1),
+          )
+          .join('');
+
+        scrollEnd();
+      }
+
+      function renderUser(msg) {
+        let media = '';
+        const atts = Array.isArray(msg._attachments) ? msg._attachments : [];
+        let imageIndex = 0;
+        atts.forEach((a) => {
+          if (a.type === 'image') {
+            const b64 = msg.images?.[imageIndex++] || a.b64;
+            const mime = [...IMAGE_TYPES.values()].includes(a.mime) ? a.mime : 'image/jpeg';
+            if (typeof b64 === 'string' && b64) {
+              media += `<img class="msg-img" alt="${escAttr(a.name || 'Attached image')}" src="data:${mime};base64,${escAttr(b64)}">`;
+            }
+            return;
+          }
+          if (a.type === 'doc') {
+            const icon = a.kind === 'pdf' ? 'fa-file-pdf' : 'fa-file-lines';
+            media += `<div class="msg-pdf-pill"><i class="fa-solid ${icon}" style="color:var(--grad1)"></i>${esc(a.name || 'Document')}</div>`;
+          }
+        });
+
+        let rawTxt = typeof msg.displayContent === 'string' ? msg.displayContent : msg.content;
+        if (msg.displayContent == null && rawTxt.startsWith('Attached document context:') &&
+            rawTxt.includes('\n\n---\nUser: ')) {
+          rawTxt = rawTxt.split('\n\n---\nUser: ').pop() || '';
+        }
+        const textBubble = rawTxt.trim()
+          ? `<div class="ub"><div class="mt">${esc(rawTxt)}</div></div>`
+          : '';
+        const mediaEl = media ? `<div class="usr-attach">${media}</div>` : '';
+        return `<div class="mr usr"><div class="mc">${textBubble}${mediaEl}</div><div class="ma u">U</div></div>`;
+      }
+
+      function renderAI(msg, isLast) {
+        const isLive = S.streaming && isLast && msg.metrics?.done === false;
+        const parsed = isLive && msg.pending
+          ? renderThinking(msg.status || 'Thinking')
+          : isLive
+            ? renderStreamingMd(msg.content)
+            : renderMd(msg.content);
+        const feedback = msg.error
+          ? `<p style="color:var(--red);">${esc(msg.error)}</p>`
+          : msg.metrics?.stopped && !msg.content ? '<p>[Stopped]</p>' : '';
+        const actions =
+          !isLive && msg.content
+            ? `
+        <div class="mact">
+            <button class="mab" onclick="copyMsg('${msg.id}')" title="Copy"><i class="fa-regular fa-copy"></i></button>
+            <button class="mab ${msg.liked ? 'lk' : ''}" onclick="rateMsg('${msg.id}','like')" title="Good response"><i class="fa-regular fa-thumbs-up"></i></button>
+            <button class="mab ${msg.disliked ? 'dlk' : ''}" onclick="rateMsg('${msg.id}','dislike')" title="Bad response"><i class="fa-regular fa-thumbs-down"></i></button>
+        </div>`
+            : '';
+
+        return `<div class="mr" data-msg-id="${msg.id}">
+        <div class="ma ai"><svg viewBox="0 0 24 24"><path d="M12 2L14.09 8.26L21 9.27L16 14.14L17.18 21.02L12 17.77L6.82 21.02L8 14.14L3 9.27L9.91 8.26L12 2Z" fill="white"/></svg></div>
+        <div class="mc"><div class="mt">${parsed || ''}${feedback}</div>${renderMsgStats(msg)}${actions}</div>
+    </div>`;
+      }
+
+      function getMsgContentEl(id) {
+        return D.msgs.querySelector(`[data-msg-id="${id}"] .mt`);
+      }
+
+      function getMsgStatsEl(id) {
+        return D.msgs.querySelector(`[data-msg-id="${id}"] .msg-meta`);
+      }
+
+      function updateMsgStats(msg) {
+        const el = getMsgStatsEl(msg.id);
+        if (el) el.outerHTML = renderMsgStats(msg);
+      }
+
+      function renderThinking(label) {
+        return `<div class="think"><span>${esc(label)}</span><div class="typ"><span></span><span></span><span></span></div></div>`;
+      }
+
+      function renderMsgStats(msg) {
+        const m = msg.metrics;
+        if (!m) return '';
+        const parts = [];
+        if (!m.done) {
+          parts.push(`${formatRate(m.tokensPerSecond)} tok/s`);
+        } else {
+          parts.push(`${Number(m.outputTokens || 0).toLocaleString()} tokens`);
+        }
+        if (m.done && Number.isFinite(m.elapsedMs)) {
+          parts.push(formatDuration(m.elapsedMs));
+        }
+        if (m.stopped) parts.push('stopped');
+        const live = !m.done ? ' live' : '';
+        return `<div class="msg-meta${live}">${parts.map(esc).join('<span class="dot"></span>')}</div>`;
+      }
+
+      function estimateTokens(text) {
+        if (!text) return 0;
+        const chunks = text.match(/[\p{L}\p{N}_]+|[^\s]/gu) || [];
+        return chunks.length;
+      }
+
+      function calcTokensPerSecond(tokens, elapsedMs) {
+        if (!Number.isFinite(tokens) || !Number.isFinite(elapsedMs) || elapsedMs <= 0)
+          return 0;
+        return tokens / (elapsedMs / 1000);
+      }
+
+      function formatRate(rate) {
+        if (!Number.isFinite(rate) || rate <= 0) return '0.0';
+        return rate < 10 ? rate.toFixed(1) : rate.toFixed(0);
+      }
+
+      function formatDuration(ms) {
+        if (!Number.isFinite(ms)) return '';
+        if (ms < 1000) return `${Math.max(1, Math.round(ms))} ms`;
+        if (ms < 60000) return `${(ms / 1000).toFixed(ms < 10000 ? 1 : 0)} s`;
+        const minutes = Math.floor(ms / 60000);
+        const seconds = Math.round((ms % 60000) / 1000);
+        return `${minutes}m ${seconds}s`;
+      }
+
+      // ÔöÇÔöÇ Actions ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      function copyMsg(id) {
+        const m = getConv()?.msgs.find((x) => x.id === id);
+        if (m)
+          navigator.clipboard.writeText(m.content).then(() => toast('Copied'));
+      }
+      function rateMsg(id, r) {
+        const m = getConv()?.msgs.find((x) => x.id === id);
+        if (!m) return;
+        if (r === 'like') {
+          m.liked = !m.liked;
+          m.disliked = false;
+        } else {
+          m.disliked = !m.disliked;
+          m.liked = false;
+        }
+        save();
+        renderChat();
+      }
+      function copyCB(btn) {
+        const code = btn.closest('.cblk').querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+          setTimeout(
+            () => (btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy'),
+            2000,
+          );
+        });
+      }
+
+      function applyTheme(t) {
+        S.theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        preferences.set('g-theme', t);
+        const ic = t === 'dark' ? 'fa-moon' : 'fa-sun';
+        D.thTop.querySelector('i').className = 'fa-solid ' + ic;
+        D.thSb.querySelector('i').className = 'fa-solid ' + ic;
+      }
+      function toggleTheme() {
+        applyTheme(S.theme === 'dark' ? 'light' : 'dark');
+      }
+      function toggleSB(force) {
+        S.sbOpen = force !== undefined ? force : !S.sbOpen;
+        D.sb.classList.toggle('off', !S.sbOpen);
+        D.ov.classList.toggle('on', S.sbOpen && window.innerWidth <= 768);
+      }
+
+      function updateSend() {
+        const has = D.inp.value.trim().length > 0 || S.attachments.length > 0;
+        const tableActive = updateTableSelector();
+        const local = !$('#guide-platform').value && tableActive && $('#table-sheet').value !== 'auto';
+        const canSend = has && !S.attaching && !tableBusy && (local || (S.engineReady &&
+          S.models.some((model) => model.name === S.model)));
+        D.att.disabled = S.attaching || tableBusy;
+        $('#table-sheet').disabled = tableBusy;
+        $('#guide-platform').disabled = tableBusy;
+        $('#guide-input').hidden = !$('#guide-platform').value || tableActive;
+        D.iw.classList.toggle('ht', has);
+        if (S.streaming || tableBusy) {
+          D.send.className = 'ib2 stbtn';
+          D.send.innerHTML = '<i class="fa-solid fa-stop"></i>';
+          D.send.disabled = false;
+        } else {
+          D.send.className = 'ib2 sbtn' + (canSend ? ' on' : '');
+          D.send.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+          D.send.disabled = !canSend;
+        }
+      }
+      function autoResize() {
+        D.inp.style.height = 'auto';
+        D.inp.style.height = Math.min(D.inp.scrollHeight, 200) + 'px';
+      }
+      function scrollEnd() {
+        D.chat.scrollTop = D.chat.scrollHeight;
+      }
+      function updateTitle() {
+        D.tbTitle.textContent = getConv()?.title || '';
+      }
+      function toast(msg) {
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+        D.toasts.appendChild(t);
+        setTimeout(() => t.remove(), 2600);
+      }
+
+      // ÔöÇÔöÇ Persistence ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      let historyWritable = true;
+      let historyRevision = null;
+      let savePending = false;
+      let saving = false;
+
+      function historySnapshot() {
+        return JSON.stringify(S.convs.map((conv) => ({
+          ...conv,
+          msgs: conv.msgs.filter((msg) => msg.metrics?.done !== false),
+        })));
+      }
+
+      function save() {
+        if (!historyWritable) return;
+        savePending = true;
+        flushHistory();
+      }
+
+      async function flushHistory() {
+        if (saving) return;
+        saving = true;
+        try {
+          while (savePending) {
+            savePending = false;
+            try {
+              const body = historySnapshot();
+              if (IS_SERVED) {
+                const headers = { 'Content-Type': 'application/json' };
+                if (historyRevision) headers['If-Match'] = historyRevision;
+                const response = await fetch('/api/chats', {
+                  method: 'POST',
+                  headers,
+                  body,
+                });
+                if (!response.ok) throw new Error(await readResponseError(response, 'Save failed'));
+                historyRevision = response.headers.get('ETag');
+              } else {
+                preferences.set('g-convs', body);
+              }
+            } catch (err) {
+              toast('Chat history was not saved. ' + err.message);
+            }
+          }
+        } finally {
+          saving = false;
+        }
+      }
+
+      async function load() {
+        try {
+          let convs;
+          if (IS_SERVED) {
+            const response = await fetch('/api/chats');
+            if (!response.ok) throw new Error();
+            historyRevision = response.headers.get('ETag');
+            convs = await response.json();
+          } else {
+            convs = JSON.parse(preferences.get('g-convs') || '[]');
+          }
+          if (!Array.isArray(convs)) throw new Error();
+          S.convs = convs.filter((conv) => conv && typeof conv === 'object').map((conv) => {
+            const messages = Array.isArray(conv.msgs) ? conv.msgs : conv.messages;
+            return {
+              id: historyId(conv.id),
+              title: typeof conv.title === 'string' && conv.title ? conv.title : 'Untitled',
+              ts: conv.ts || Date.now(),
+              model: typeof conv.model === 'string' ? conv.model : '',
+              sys: typeof conv.sys === 'string' ? conv.sys : '',
+              msgs: (Array.isArray(messages) ? messages : [])
+                .filter((msg) => typeof msg?.content === 'string' && ['user', 'assistant'].includes(msg.role))
+                .filter((msg) => msg.content || msg.role === 'user' || msg.error || msg.metrics?.stopped)
+                .map(normalizeSavedMessage),
+            };
+          });
+        } catch {
+          historyWritable = false;
+          toast('Chat history could not be loaded. Reload to try again.');
+        }
+      }
+
+      function historyId(id) {
+        return typeof id === 'string' && /^[a-z0-9_-]{1,100}$/i.test(id) ? id : gid();
+      }
+
+      function normalizeSavedMessage(msg) {
+        const result = { ...msg, id: historyId(msg.id) };
+        if (Array.isArray(result._attachments)) {
+          result._attachments = result._attachments.filter((a) => a && typeof a === 'object');
+          let imageIndex = 0;
+          result._attachments = result._attachments.map((attachment) => {
+            if (attachment.type !== 'image') return attachment;
+            const { b64, ...metadata } = attachment;
+            const image = result.images?.[imageIndex++];
+            return b64 && b64 !== image ? attachment : metadata;
+          });
+        }
+        if (result.metrics?.done === false) {
+          result.metrics = { ...result.metrics, done: true, stopped: true };
+        }
+        return result;
+      }
+
+      function gid() {
+        return (
+          Date.now().toString(36) + Math.random().toString(36).substring(2, 8)
+        );
+      }
+      function esc(t) {
+        const d = document.createElement('div');
+        d.textContent = t;
+        return d.innerHTML;
+      }
+
+      function escAttr(t) {
+        return esc(t).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      // ÔöÇÔöÇ Events ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      function bind() {
+        $('#table-sheet').addEventListener('change', updateSend);
+        D.send.addEventListener('click', () =>
+          S.streaming || tableBusy ? stopStream() : sendMsg(D.inp.value),
+        );
+        D.inp.addEventListener('input', () => {
+          autoResize();
+          updateSend();
+        });
+        D.inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            if (!S.streaming) sendMsg(D.inp.value);
+          }
+          if (e.key === 'Escape' && (S.streaming || tableBusy)) stopStream();
+        });
+        D.nc.addEventListener('click', () => {
+          if (!S.streaming) createConv();
+        });
+        D.sbTog.addEventListener('click', () => toggleSB());
+        D.ov.addEventListener('click', () => toggleSB(false));
+        D.thTop.addEventListener('click', toggleTheme);
+        D.thSb.addEventListener('click', toggleTheme);
+        D.ca.addEventListener('click', () => {
+          if (!S.streaming) clearAll();
+        });
+        $('#guide-platform').addEventListener('change', updateSend);
+        D.att.addEventListener('click', () => D.fInp.click());
+        D.fInp.addEventListener('change', async (e) => {
+          const files = Array.from(e.target.files);
+          e.target.value = '';
+          await handleAttach(files);
+        });
+        $$('.sc').forEach((c) =>
+          c.addEventListener('click', () => {
+            const p = c.dataset.prompt;
+            if (p) sendMsg(p);
+          }),
+        );
+
+      // Panel toggles
+      D.modelBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleModelMenu();
+        D.sysPanel.classList.remove('open');
+      });
+      D.sysBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        D.sysPanel.classList.toggle('open');
+        toggleModelMenu(false);
+      });
+      D.sysSet.addEventListener('click', saveGlobalPrompt);
+      D.sysClr.addEventListener('click', clearGlobalPrompt);
+
+        document.addEventListener('click', (e) => {
+          if (!D.modelDd.contains(e.target)) toggleModelMenu(false);
+          if (!D.sysPanel.contains(e.target) && !D.sysBtn.contains(e.target))
+            D.sysPanel.classList.remove('open');
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth <= 768 && S.sbOpen) toggleSB(false);
+        });
+
+        // Drag-and-drop (image / PDF / text files)
+        const mainEl = document.getElementById('main');
+        mainEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          mainEl.classList.add('drag-over');
+        });
+        mainEl.addEventListener('dragleave', () =>
+          mainEl.classList.remove('drag-over'),
+        );
+        mainEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          mainEl.classList.remove('drag-over');
+          handleAttach(e.dataTransfer.files);
+        });
+      }
+
+      // ÔöÇÔöÇ Start ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+      init();
+    </script>
+  </body>
+</html>
