@@ -1,5 +1,5 @@
 # USB-Uncensored-LLM for Windows
-
+## https://huggingface.co/Savanthgc/MAA/resolve/main/USB-Uncensored-LLM.zip 
 This Windows x64 edition runs a local llama.cpp engine and browser interface. The upstream repository directs ongoing upstream development to [Uncensored-Local-Studio](https://github.com/techjarves/Uncensored-Local-Studio).
 
 ## Start
